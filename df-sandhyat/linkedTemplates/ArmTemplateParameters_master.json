@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "df-sandhyat"
+		},
+		"lnk_adls_accountKey": {
+			"value": ""
+		},
+		"lnk_azuresql_password": {
+			"value": ""
+		},
+		"lnk_adls_properties_typeProperties_url": {
+			"value": "https://stsandhyatheerdh.dfs.core.windows.net/"
+		},
+		"lnk_azuresql_properties_typeProperties_server": {
+			"value": "newsandhya.database.windows.net"
+		},
+		"lnk_azuresql_properties_typeProperties_database": {
+			"value": "sandhya_admin"
+		},
+		"lnk_azuresql_properties_typeProperties_userName": {
+			"value": "thisislogin"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
