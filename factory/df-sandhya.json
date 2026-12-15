@@ -1,0 +1,16 @@
+{
+	"name": "df-sandhya",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1dc5b1b5-94fa-4c8e-b49a-418395f33e4d",
+		"tenantId": "af782b8c-aeb6-4fc7-b5a2-dc6d708ccc05"
+	}
+}
