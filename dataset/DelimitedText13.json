@@ -10,9 +10,9 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Person_Summary.csv",
+				"fileName": "Person_Summary_001.csv",
 				"folderPath": "Person",
-				"fileSystem": "container-sandhyathee"
+				"fileSystem": "sandhya"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",

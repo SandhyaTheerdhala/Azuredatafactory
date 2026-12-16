@@ -55,7 +55,7 @@
 							"type": "Copy",
 							"dependsOn": [
 								{
-									"activity": "Validation1",
+									"activity": "Validation",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -124,7 +124,7 @@
 							]
 						},
 						{
-							"name": "Copy data1",
+							"name": "audit_data",
 							"type": "Copy",
 							"dependsOn": [
 								{
@@ -155,7 +155,8 @@
 								"sink": {
 									"type": "AzureSqlSink",
 									"writeBehavior": "insert",
-									"sqlWriterUseTableLock": false
+									"sqlWriterUseTableLock": false,
+									"disableMetricsCollection": false
 								},
 								"enableStaging": false,
 								"translator": {
@@ -181,7 +182,7 @@
 							]
 						},
 						{
-							"name": "Validation1",
+							"name": "Validation",
 							"type": "Validation",
 							"dependsOn": [],
 							"userProperties": [],
