@@ -24,6 +24,10 @@
 			"transformations": [
 				{
 					"name": "alterRow1"
+				},
+				{
+					"name": "derivedColumn1",
+					"description": "Creating/updating the columns 'Name, Marks , Class, RowHash'"
 				}
 			],
 			"scriptLines": [
@@ -35,19 +39,21 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> source1",
-				"source1 alterRow(upsertIf(true())) ~> alterRow1",
+				"derivedColumn1 alterRow(upsertIf(true())) ~> alterRow1",
+				"source1 derive(RowHash = sha2(256, columns())) ~> derivedColumn1",
 				"alterRow1 sink(allowSchemaDrift: true,",
 				"     validateSchema: true,",
 				"     input(",
 				"          Name as string,",
 				"          Marks as string,",
-				"          class as string",
+				"          class as string,",
+				"          RowHash as string",
 				"     ),",
 				"     deletable:false,",
 				"     insertable:false,",
 				"     updateable:false,",
 				"     upsertable:true,",
-				"     keys:['Name','Marks','class'],",
+				"     keys:['Name'],",
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
@@ -55,7 +61,8 @@
 				"     mapColumn(",
 				"          Name,",
 				"          Marks = {Marks },",
-				"          class = Class",
+				"          class = Class,",
+				"          RowHash",
 				"     )) ~> sink1"
 			]
 		}
